@@ -1,104 +1,52 @@
+
 import React from "react";
+import { Link, useNavigate } from "react-router-dom";
 
-import { Link }
+function Navbar() {
+    const navigate = useNavigate();
+    const user = JSON.parse(localStorage.getItem("user") || "{}");
 
-from
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        navigate("/login", { replace: true });
+    };
 
-"react-router-dom";
+    return (
+        <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div className="container-fluid">
 
+                <Link className="navbar-brand" to="/dashboard">
+                    Hospital EMR Portal
+                </Link>
 
-function Navbar(){
+                <div className="navbar-nav ms-auto">
+                    <Link className="nav-link" to="/dashboard">Dashboard</Link>
+                    <Link className="nav-link" to="/appointments">Appointments</Link>
+                    <Link className="nav-link" to="/reports">Reports</Link>
+                    <Link className="nav-link" to="/visits">Visits</Link>
+                    <Link className="nav-link" to="/diagnoses">Diagnoses</Link>
+                    <Link className="nav-link" to="/prescriptions">Prescriptions</Link>
+                    <Link className="nav-link" to="/labreports">Lab Reports</Link>
+                    <Link className="nav-link" to="/medical-history">Medical History</Link>
 
+                    {user.role === "Admin" && (
+                        <Link className="nav-link" to="/users">
+                            Users
+                        </Link>
+                    )}
 
-return(
+                    <button
+                        className="btn btn-danger ms-3"
+                        onClick={handleLogout}
+                    >
+                        Logout
+                    </button>
+                </div>
 
-
-<nav
-
-className="navbar navbar-expand-lg navbar-dark bg-primary"
-
->
-
-
-<div className="container-fluid">
-
-
-<Link
-
-className="navbar-brand"
-
-to="/dashboard"
-
->
-
-Hospital EMR Portal
-
-</Link>
-
-
-
-<div className="navbar-nav ms-auto">
-
-
-
-<Link
-
-className="nav-link"
-
-to="/dashboard"
-
->
-
-Dashboard
-
-</Link>
-
-
-
-<Link
-
-className="nav-link"
-
-to="/appointments"
-
->
-
-Appointments
-
-</Link>
-
-
-
-<Link
-
-className="nav-link"
-
-to="/reports"
-
->
-
-Reports
-
-</Link>
-
-
-
-</div>
-
-
-
-</div>
-
-
-
-</nav>
-
-
-
-);
-
-
+            </div>
+        </nav>
+    );
 }
-
 
 export default Navbar;
